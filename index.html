@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Special | For You</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.postimg.cc/251pSNvx/204e765506cf4c2d7b789922b4b0ccf8.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+/* SLEEK NAMEPLATE ADJUSTMENT */
+.nameplate {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 9999; /* Sabse upar rahega */
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+    padding: 6px 12px;
+    border-radius: 8px;
+    border-left: 3px solid #ff4d6d;
+    text-align: left;
+    pointer-events: auto;
+}
+
+.nameplate p {
+    margin: 0;
+    font-size: 9px;
+    color: #ccc;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nameplate b {
+    font-size: 11px;
+    color: #fff;
+    display: block;
+}
+
+.tiktok-btn {
+    display: inline-block;
+    color: #ff4d6d;
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: bold;
+    margin-top: 2px;
+    border-bottom: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.tiktok-btn:hover {
+    border-bottom: 1px solid #ff4d6d;
+}
+
+/* FADE IN ANIMATION */
+.fade-in { animation: fadeIn 0.8s ease-in; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* LOCK BOX */
+.box {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    width: 280px;
+    z-index: 10;
+}
+
+.box img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 15px red;
+    transition: 0.3s;
+}
+.box img:hover { transform: scale(1.05); }
+
+.click-hint {
+    font-size: 11px;
+    color: #ff4d6d;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+.pin { display: flex; justify-content: center; margin: 15px; }
+.dot { width: 12px; height: 12px; background: rgba(255,255,255,0.2); margin: 5px; border-radius: 50%; transition: 0.2s; }
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.key {
+    padding: 15px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+.key:active { background: #ff4d6d; transform: scale(0.9); }
+
+/* POPUPS */
+.popup {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.3s;
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+}
+
+.popup-card {
+    background: #111;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 280px;
+    border: 1px solid #333;
+    box-shadow: 0 0 25px red;
+    position: relative;
+    animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pop {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #666;
+}
+
+/* LOADING SCREEN */
+.loading {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 200;
+}
+
+.bar {
+    width: 240px;
+    height: 6px;
+    background: #1a1a1a;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff0000, #ff4d6d);
+    box-shadow: 0 0 10px #ff4d6d;
+}
+
+/* PAGES */
+.page {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://i.postimg.cc/251pSNvx/204e765506cf4c2d7b789922b4b0ccf8.jpg');
+    background-size: cover;
+    background-position: center;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    z-index: 300;
+}
+
+.btn {
+    margin-top: 25px;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff0000, #ff4d6d);
+    color: white;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+    transition: 0.3s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255, 0, 0, 0.6); }
+
+/* ENVELOPE */
+.envelope-wrapper {
+    position: relative;
+    width: 150px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 77, 109, 0.4);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+/* PREMIUM LETTER */
+.premium-card {
+    background: #0a0a0a;
+    border: 1px solid #222;
+    padding: 35px 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 380px;
+    position: relative;
+}
+
+.premium-content {
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #e0e0e0;
+    max-height: 300px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    padding-right: 10px;
+}
+
+/* Custom Scrollbar for Letter */
+.premium-content::-webkit-scrollbar { width: 4px; }
+.premium-content::-webkit-scrollbar-thumb { background: #ff4d6d; border-radius: 10px; }
+
+/* PARTICLES */
+.particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 2000;
+    will-change: transform, opacity;
+    animation: blast 3s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes blast {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1) rotate(var(--r)); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+<div class="nameplate">
+    <p>Design By</p>
+    <b>Hamza x Jerry</b>
+    <a href="https://www.tiktok.com/@ur_fvrt_boy0" target="_blank" class="tiktok-btn">TikTok: ur_fvrt_boy0</a>
+</div>
+
+<div class="box fade-in" id="lockBox">
+    <img src="https://i.postimg.cc/bYb1LHv0/01ac5b864a6c29efb24c1145aeb9c7be.jpg" onclick="openPopup()" alt="Hint Trigger">
+    <div class="click-hint">Click image to get passkey</div>
+    <h3 style="letter-spacing: 1px; margin-top: 15px;">Enter Secret PIN 🔐</h3>
+    <div class="pin">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="keypad">
+        <div class="key" onclick="press(1)">1</div>
+        <div class="key" onclick="press(2)">2</div>
+        <div class="key" onclick="press(3)">3</div>
+        <div class="key" onclick="press(4)">4</div>
+        <div class="key" onclick="press(5)">5</div>
+        <div class="key" onclick="press(6)">6</div>
+        <div class="key" onclick="press(7)">7</div>
+        <div class="key" onclick="press(8)">8</div>
+        <div class="key" onclick="press(9)">9</div>
+        <div class="key" onclick="clearPin()" style="color: #666;">C</div>
+        <div class="key" onclick="press(0)">0</div>
+        <div class="key" onclick="backspace()">⌫</div>
+    </div>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-card">
+        <div class="close" onclick="closePopup()">✕</div>
+        <img src="https://i.postimg.cc/bYb1LHv0/01ac5b864a6c29efb24c1145aeb9c7be.jpg" style="width:100%; border-radius:10px;" alt="Hint Image">
+        <h3 style="color:#ff4d6d">PASSKEY: 1432 🔑</h3>
+    </div>
+</div>
+
+<div class="loading" id="loading">
+    <img src="https://i.postimg.cc/bYb1LHv0/01ac5b864a6c29efb24c1145aeb9c7be.jpg" style="width:100px; height:100px; border-radius:50%; box-shadow:0 0 30px rgba(255,0,0,0.5);" alt="Loading">
+    <h2 style="color: #ff4d6d; margin-top:30px; font-weight: 400;">Unlocking memories...</h2>
+    <div class="bar"><div class="progress" id="progress"></div></div>
+</div>
+
+<div class="page" id="welcomePage">
+    <img src="https://i.postimg.cc/sf7Z5Yjt/7fff6829e61d1924c44d8cb5a0cfbdff.jpg" style="width:160px; height:160px; border-radius:50%; box-shadow:0 0 40px rgba(255,0,0,0.6); border: 3px solid #ff4d6d;" alt="Welcome">
+    <h1 style="color:#ff4d6d; margin-top:25px; font-size: 28px;">Hello, Beautiful Soul 🎀</h1>
+    <p style="opacity: 0.8;">Today is all about you.</p>
+    <button class="btn" onclick="showBirthday()">OPEN GIFT ✨</button>
+</div>
+
+<div class="page" id="birthdayPage">
+    <img src="https://i.postimg.cc/4xjCnNGZ/7329b79e54e11394463ae911175a4a8f.jpg" style="width:140px; height:140px; border-radius:50%; margin-bottom:20px; box-shadow: 0 0 30px rgba(255,77,109,0.5);" alt="Birthday">
+    <h1 style="font-size:32px; color:#ff4d6d; text-shadow: 0 0 15px rgba(255,0,0,0.5); font-family: 'Playfair Display', serif;">Happy Birthday,<br>My World 🎀</h1>
+    <button class="btn" onclick="showLetterIntro()">READ MY MESSAGE ➤</button>
+</div>
+
+<div class="page" id="letterIntroPage">
+    <h1 style="font-family: 'Playfair Display', serif; color: #ff4d6d; letter-spacing: 2px;">A HEARTFELT NOTE</h1>
+    <p style="font-size: 13px; color: #888; margin-bottom: 40px;">Tap the heart to open</p>
+    
+    <div class="envelope-wrapper" onclick="openLetterPopup()">
+        <div style="font-size: 45px; filter: drop-shadow(0 0 10px red);">❤️</div>
+    </div>
+</div>
+
+<div class="popup" id="letterPopup">
+    <div class="premium-card">
+        <div class="close" onclick="closeLetterPopup()">✕</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: #ff4d6d; margin-bottom: 5px;">Dearest Friend ✨</div>
+        <div style="font-size: 9px; color: #555; letter-spacing: 2px; margin-bottom: 20px; text-transform: uppercase;">From the Heart</div>
+        
+        <div class="premium-content" id="typingText"></div> 
+        
+        <div style="margin-top: 30px;">
+            <button class="btn" style="width: 100%; margin-top:0;" onclick="triggerPartyBomb()">CELEBRATE 🎉</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let pin = "";
+const correctPin = "1432";
+let isTyping = false;
+
+const letterText = `Happy birthday! Wish you many, many happy returns of the day 🎂🎀 
+
+God bless you. I want to wish you a beautiful life 🌻 Always keep smiling. You are a truly successful person in the making 🌼 
+
+This message is specially for you... ❤️ Dear friend 🫂🌈 ♥️🥀😘
+
+The wishes might be short, but I wish you everything that brings you happiness. I hope every day puts a smile on your face and whatever you wish for comes true 🙂🧡 
+
+Keep shining bright 🌟 💖 may God bless you always. I feel so lucky 🍀 to have you as my best friend 🤝 
+
+❤️ Happy Birthday! ❤️☺️`;
+
+function press(n) {
+    if (pin.length < 4) {
+        pin += n;
+        updateDots();
+    }
+    
+    if (pin.length === 4) {
+        if (pin === correctPin) {
+            // PLAY MUSIC WHEN PIN IS CORRECT
+            document.getElementById('bgMusic').play().catch(function(error) {
+                console.log("Audio play failed or blocked by browser:", error);
+            });
+            startLoading();
+        } else { 
+            alert("Incorrect PIN. Hint: Click image!"); 
+            clearPin(); 
+        }
+    }
+}
+
+function updateDots() {
+    let dots = document.querySelectorAll('.dot');
+    dots.forEach((dot, i) => {
+        if (i < pin.length) {
+            dot.style.background = "#ff4d6d";
+            dot.style.boxShadow = "0 0 10px #ff4d6d";
+        } else {
+            dot.style.background = "rgba(255,255,255,0.2)";
+            dot.style.boxShadow = "none";
+        }
+    });
+}
+
+function clearPin() { pin = ""; updateDots(); }
+function backspace() { pin = pin.slice(0, -1); updateDots(); }
+
+function openPopup() { 
+    document.getElementById('popup').style.visibility = 'visible'; 
+    document.getElementById('popup').style.opacity = '1'; 
+}
+function closePopup() { 
+    document.getElementById('popup').style.visibility = 'hidden'; 
+    document.getElementById('popup').style.opacity = '0'; 
+}
+
+function startLoading() {
+    document.getElementById('lockBox').style.display = 'none';
+    document.getElementById('loading').style.display = 'flex';
+    let width = 0;
+    let bar = document.getElementById('progress');
+    let inv = setInterval(() => {
+        if (width >= 100) { 
+            clearInterval(inv); 
+            showWelcome(); 
+        } else { 
+            width += 2; 
+            bar.style.width = width + '%'; 
+        }
+    }, 15);
+}
+
+function showWelcome() {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('welcomePage').style.display = 'flex';
+}
+
+function showBirthday() {
+    document.getElementById('welcomePage').style.display = 'none';
+    document.getElementById('birthdayPage').style.display = 'flex';
+}
+
+function showLetterIntro() {
+    document.getElementById('birthdayPage').style.display = 'none';
+    document.getElementById('letterIntroPage').style.display = 'flex';
+}
+
+function openLetterPopup() {
+    const popup = document.getElementById('letterPopup');
+    popup.style.visibility = 'visible';
+    popup.style.opacity = '1';
+    
+    if(!isTyping) {
+        typeWriter();
+    }
+}
+
+function typeWriter() {
+    isTyping = true;
+    const container = document.getElementById('typingText');
+    container.innerHTML = "";
+    let i = 0;
+    
+    function type() {
+        if (i < letterText.length) {
+            container.innerHTML += letterText.charAt(i);
+            i++;
+            container.scrollTop = container.scrollHeight;
+            setTimeout(type, 35);
+        } else {
+            isTyping = false;
+        }
+    }
+    type();
+}
+
+function closeLetterPopup() {
+    document.getElementById('letterPopup').style.visibility = 'hidden';
+    document.getElementById('letterPopup').style.opacity = '0';
+}
+
+function triggerPartyBomb() {
+    const shapes = ['❤️', '✨', '⭐', '🎉', '🎈', '🌸', '💖', '🥳', '🧁', '🎂'];
+    const totalParticles = 100; 
+    
+    for (let i = 0; i < totalParticles; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.innerText = shapes[Math.floor(Math.random() * shapes.length)];
+        particle.style.left = '50%';
+        particle.style.top = '50%';
+        particle.style.fontSize = Math.random() * 20 + 10 + 'px';
+        
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 500 + 200; 
+        const xTranslate = Math.cos(angle) * velocity + 'px';
+        const yTranslate = Math.sin(angle) * velocity + 'px';
+        const randomRotate = Math.random() * 720 - 360 + 'deg';
+        
+        particle.style.setProperty('--x', xTranslate);
+        particle.style.setProperty('--y', yTranslate);
+        particle.style.setProperty('--r', randomRotate);
+        
+        document.body.appendChild(particle);
+        
+        setTimeout(() => { particle.remove(); }, 3000);
+    }
+}
+</script>
+
+</body>
+</html>
